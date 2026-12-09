@@ -7,7 +7,7 @@ const C = window.KPI_CONFIG || {};
 const $ = id => document.getElementById(id);
 const GRAPH = "https://graph.microsoft.com/v1.0";
 const DEMO = new URLSearchParams(location.search).has("demo");
-const SCOPES = [C.linkPartilha ? "Files.Read.All" : "Files.Read"];
+const SCOPES = [(C.linkPartilha || C.donoPasta) ? "Files.Read.All" : "Files.Read"];
 const base = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
 
 let msalApp = null, conta = null, aba = "resumo", ultimo = null, aCarregar = false;
@@ -83,8 +83,14 @@ async function listar() {
   try {
     itens = (await graph(`/me/drive/root:/${C.pasta.split("/").map(encodeURIComponent).join("/")}:/children?$top=200`)).value || [];
   } catch (e) {
-    if (!C.linkPartilha || !/Não encontrei/.test(e.message)) throw e;
-    itens = (await graph(`/shares/${partilhaId(C.linkPartilha)}/driveItem/children?$top=200`)).value || [];
+    if (!(C.linkPartilha || C.donoPasta) || !/Não encontrei/.test(e.message)) throw e;
+    // 1) pelo link de partilha; 2) pela pasta no OneDrive do dono (precisa de estar partilhada com a pessoa)
+    const caminhos = [];
+    if (C.linkPartilha) caminhos.push(`/shares/${partilhaId(C.linkPartilha)}/driveItem/children?$top=200`);
+    if (C.donoPasta) caminhos.push(`/users/${encodeURIComponent(C.donoPasta)}/drive/root:/${C.pasta.split("/").map(encodeURIComponent).join("/")}:/children?$top=200`);
+    let ult = null;
+    for (const c of caminhos) { try { itens = (await graph(c)).value || []; break; } catch (x) { ult = x; } }
+    if (!itens) throw new Error("Não consegui abrir a pasta partilhada. Confirme que a pasta «" + C.pasta + "» está partilhada consigo.\n(" + (ult && ult.message) + ")");
   }
   const dados = itens.find(i => i.folder && i.name.toLowerCase() === "dados");
   let sub = [];
