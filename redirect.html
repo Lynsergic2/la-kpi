@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A iniciar sessão…</title>
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f1720;color:#cfd8e3;display:grid;place-items:center;height:100vh;margin:0}</style>
+</head>
+<body>
+<p>A iniciar sessão…</p>
+<script src="msal-redirect-bridge.min.js"></script>
+<script>
+  msalRedirectBridge.broadcastResponseToMainFrame().catch(function (e) {
+    document.body.innerHTML = '<p>Não foi possível concluir o início de sessão.<br><a href="./" style="color:#6fb89d">Voltar à app</a></p>';
+    console.error(e);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="L.A">
+<meta name="robots" content="noindex, nofollow">
+<title>L.A</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#f4f6f8;--card:#fff;--ink:#1d2733;--mute:#6b7685;--line:#e3e8ee;--acc:#2f6f8f;
+  --back:#c4605f;--back-bg:#f8e9e9;--in:#4f9e80;--in-bg:#e9f4ef;--out:#d9944f;--out-bg:#faf0e4;
+  --shadow:0 1px 2px rgba(20,30,40,.06),0 2px 8px rgba(20,30,40,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1720;--card:#17212c;--ink:#e6ecf2;--mute:#94a1b2;--line:#263343;--acc:#7fb6d3;
+  --back:#d98585;--back-bg:#35252a;--in:#6fb89d;--in-bg:#1c2f2a;--out:#dfae7c;--out-bg:#352c20;--shadow:none;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header h1{font-size:19px;font-weight:600;margin:0;flex:1}
+.chip{font-size:13px;color:var(--mute);white-space:nowrap}
+.chip.warn{color:var(--out)}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.ib svg{width:19px;height:19px}
+.ib.spin svg{animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+nav{display:flex;gap:6px;padding:8px 14px 0}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 0;font-weight:500;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+main{padding:10px 14px calc(env(safe-area-inset-bottom) + 24px);max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;font-weight:600;margin:0 0 2px}
+.sub{font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.tile .t{font-size:13px;color:var(--mute)}
+.tile .v{font-size:28px;font-weight:600;line-height:1.15;margin:2px 0;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:14px;font-weight:500;color:var(--mute)}
+.tile.warn{border-color:var(--back);background:var(--back-bg)}
+.trio{font-size:12.5px;color:var(--mute)}
+.trio b{font-weight:600}
+.cB{color:var(--back)}.cI{color:var(--in)}.cO{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+th{font-size:12.5px;font-weight:500;color:var(--mute);text-align:right;padding:4px 4px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:600}
+.pes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pes>div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.pes .lab{font-size:12.5px;color:var(--mute)}
+.pes .num{font-size:24px;font-weight:600}
+.pes .q{font-size:12px;color:var(--mute)}
+.alert{background:var(--out-bg);border:1px solid var(--out);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.alert.red{background:var(--back-bg);border-color:var(--back)}
+.prox{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.prox .big{font-size:22px;font-weight:600}
+.shot{margin-bottom:14px}
+.shot .hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 6px}
+.shot .hd b{font-weight:600}
+.shot img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:zoom-in;min-height:120px}
+.center{text-align:center;padding:40px 10px}
+.center p{color:var(--mute)}
+.btn{display:inline-block;border:0;background:var(--acc);color:#fff;border-radius:12px;padding:12px 22px;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{color:#0f1720}}
+.err{color:var(--back);font-size:14px;white-space:pre-wrap}
+#zoom{position:fixed;inset:0;background:#000;z-index:20;display:none;overflow:auto;touch-action:pinch-zoom pan-x pan-y}
+#zoom img{width:100%;display:block}
+#zoom button{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;background:rgba(0,0,0,.6);color:#fff;border:1px solid #555;border-radius:20px;padding:6px 14px}
+#menu{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 56px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.2);display:none;min-width:220px;z-index:6}
+#menu div{padding:10px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;cursor:pointer}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>L.A</h1>
+  <span id="estado" class="chip"></span>
+  <button id="btnAtual" class="ib" title="Atualizar" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+  <button id="btnMenu" class="ib" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+</header>
+<div id="menu"><div id="quem"></div><button id="btnSair">Terminar sessão</button></div>
+<nav id="tabs" class="hide">
+  <button data-t="resumo" class="on">Pendentes</button>
+  <button data-t="ecras">Ecrãs KPI</button>
+</nav>
+<main id="main"><div class="center"><p>A abrir…</p></div></main>
+<div id="zoom"><button>Fechar</button><img alt=""></div>
+<script src="config.js"></script>
+<script src="msal-browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
