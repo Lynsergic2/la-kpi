@@ -77,10 +77,15 @@ function partilhaId(url) { // https://learn.microsoft.com/graph/api/shares-get
 }
 async function listar() {
   if (DEMO) return (await fetch("demo/lista.json", { cache: "no-store" })).json();
-  const raiz = C.linkPartilha
-    ? `/shares/${partilhaId(C.linkPartilha)}/driveItem/children?$top=200`
-    : `/me/drive/root:/${C.pasta.split("/").map(encodeURIComponent).join("/")}:/children?$top=200`;
-  const itens = (await graph(raiz)).value || [];
+  // Primeiro a pasta no OneDrive da própria pessoa; se não existir e houver link de partilha,
+  // lê a pasta partilhada (colegas que não têm a pasta no seu OneDrive).
+  let itens;
+  try {
+    itens = (await graph(`/me/drive/root:/${C.pasta.split("/").map(encodeURIComponent).join("/")}:/children?$top=200`)).value || [];
+  } catch (e) {
+    if (!C.linkPartilha || !/Não encontrei/.test(e.message)) throw e;
+    itens = (await graph(`/shares/${partilhaId(C.linkPartilha)}/driveItem/children?$top=200`)).value || [];
+  }
   const dados = itens.find(i => i.folder && i.name.toLowerCase() === "dados");
   let sub = [];
   if (dados) sub = (await graph(`/drives/${dados.parentReference.driveId}/items/${dados.id}/children?$top=200`)).value || [];
