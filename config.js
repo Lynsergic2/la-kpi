@@ -8,7 +8,7 @@ window.KPI_CONFIG = {
   // Pasta no OneDrive onde os painéis gravam (a partir da raiz de «Os meus ficheiros»)
   pasta: "KPI Telemovel",
   // Opcional: link de partilha da pasta, para colegas verem a pasta do OneDrive de outra pessoa.
-  // Se ficar vazio, cada pessoa lê a pasta do seu próprio OneDrive. Com link, a app pede Files.Read.All.
+  // Ler pastas de outra pessoa exige Files.Read.All, que na Armasul precisa do administrador.
   linkPartilha: "https://armasul-my.sharepoint.com/:f:/r/personal/gustavo_coelho_armasul_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fgustavo%5Fcoelho%5Farmasul%5Fcom%2FDocuments%2FKPI%20Telemovel&share=cgrGBzBPz8VHRbt2AMPTxBOSEgUDAaG9hZqsK2aA7NJyAiFSpQ",
   // Opcional: conta do dono da pasta (alternativa ao link, se o link não abrir)
   donoPasta: "gustavo.coelho@armasul.com",

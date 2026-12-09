@@ -1,6 +1,6 @@
 // Guarda só os ficheiros da própria app (a «moldura»), para abrir depressa.
 // Os dados (OneDrive / Microsoft) nunca ficam em cache aqui.
-const CACHE = "kpi-app-v3";
+const CACHE = "kpi-app-v4";
 const FICHEIROS = ["./", "index.html", "app.js", "config.js", "msal-browser.min.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {

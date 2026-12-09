@@ -7,7 +7,8 @@ const C = window.KPI_CONFIG || {};
 const $ = id => document.getElementById(id);
 const GRAPH = "https://graph.microsoft.com/v1.0";
 const DEMO = new URLSearchParams(location.search).has("demo");
-const SCOPES = [(C.linkPartilha || C.donoPasta) ? "Files.Read.All" : "Files.Read"];
+// Só Files.Read: na Armasul, Files.Read.All precisa de aprovação do administrador.
+const SCOPES = ["Files.Read"];
 const base = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
 
 let msalApp = null, conta = null, aba = "resumo", ultimo = null, aCarregar = false;
@@ -90,7 +91,7 @@ async function listar() {
     if (C.donoPasta) caminhos.push(`/users/${encodeURIComponent(C.donoPasta)}/drive/root:/${C.pasta.split("/").map(encodeURIComponent).join("/")}:/children?$top=200`);
     let ult = null;
     for (const c of caminhos) { try { itens = (await graph(c)).value || []; break; } catch (x) { ult = x; } }
-    if (!itens) throw new Error("Não consegui abrir a pasta partilhada. Confirme que a pasta «" + C.pasta + "» está partilhada consigo.\n(" + (ult && ult.message) + ")");
+    if (!itens) throw new Error("Esta conta não tem a pasta «" + C.pasta + "» no seu OneDrive. Para já, veja os KPI na app OneDrive, em Partilhados.\n(" + (ult && ult.message) + ")");
   }
   const dados = itens.find(i => i.folder && i.name.toLowerCase() === "dados");
   let sub = [];
